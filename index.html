@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشروع NTI - مصنّف صور بثلاث فئات: كوب / هاتف / كتاب</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; margin: 0; background: #f6f7f9; color: #16202b; line-height: 1.7; }
+  header { background: #0b3d6b; color: #fff; padding: 28px 20px; }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 0; opacity: .85; font-size: 15px; }
+  main { max-width: 940px; margin: 0 auto; padding: 22px 18px 60px; }
+  section { background: #fff; border: 1px solid #e2e6ea; border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  h2 { font-size: 19px; margin: 0 0 12px; color: #0b3d6b; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { border-bottom: 1px solid #e6eaee; padding: 8px 10px; text-align: right; }
+  th { background: #f1f4f7; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  figure { margin: 0; border: 1px solid #e2e6ea; border-radius: 8px; overflow: hidden; background: #fafbfc; }
+  figure img { width: 100%; display: block; }
+  figcaption { padding: 8px 10px; font-size: 14px; color: #4a5866; }
+  ul { margin: 8px 0 0; padding-inline-start: 22px; }
+  li { margin-bottom: 6px; }
+  code { background: #eef2f5; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  .big { font-size: 30px; font-weight: 700; color: #0b3d6b; }
+  footer { text-align: center; font-size: 13px; color: #6b7885; padding: 10px 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مصنّف صور بثلاث فئات: كوب / هاتف / كتاب</h1>
+  <p>مشروع تدريب نموذج ذكاء اصطناعي على تمييز ثلاثة أجسام من الصور — NTI</p>
+</header>
+<main>
+
+<section>
+  <h2>الفئات وعدد الصور</h2>
+  <table>
+    <tr><th>الفئة</th><th>صور التدريب</th><th>صور الاختبار (لم تُدرَّب)</th></tr>
+    <tr><td>كوب (cup)</td><td>24</td><td>8</td></tr>
+    <tr><td>هاتف (phone)</td><td>22</td><td>8</td></tr>
+    <tr><td>كتاب (book)</td><td>22</td><td>8</td></tr>
+  </table>
+  <p>الصور فوتوغرافية حقيقية بتنوع في الزاوية والخلفية والإضاءة، جُمعت من صور مرخّصة على ويكيميديا كومنز ثم اختيرت يدويًا بعد استبعاد الرسومات والصور المكرّرة.</p>
+</section>
+
+<section>
+  <h2>الدقة المقاسة</h2>
+  <p class="big">__ACCURACY__</p>
+  <p>__ACCURACY_NOTE__</p>
+</section>
+
+<section>
+  <h2>لقطات الفئات</h2>
+  <div class="grid">
+    <figure><img src="classes.png" alt="لوحة الفئات الثلاث داخل Teachable Machine"><figcaption>الفئات الثلاث داخل المشروع بعد رفع صور التدريب</figcaption></figure>
+    <figure><img src="trained.png" alt="حالة التدريب: Model Trained"><figcaption>بعد انتهاء التدريب: Model Trained</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>المشاكل التي واجهتها وكيف حسّنت الدقة</h2>
+  <ul>
+    <li>تشابه بعض الصور: صور كثيرة لنفس الكوب من نفس الزاوية، فحذفت الصور المتشابهة (حسب بصمة الصورة) لتجنّب تكرار نفس المثال في التدريب والاختبار.</li>
+    <li>ضجيج في الخلفية: صور فيها أشخاص أو لابتوب أو أجهزة أخرى مع الجسم المطلوب، فاستبعدتها حتى يتعلم النموذج شكل الجسم لا محيطه.</li>
+    <li>قلّة العيّنات في البداية: رفعت العدد إلى أكثر من 20 صورة لكل فئة (الحد الأدنى في التكليف).</li>
+    <li>اختلاف الإضاءة والخلفية: اخترت صورًا داخلية وخارجية، بإضاءة طبيعية وصناعية، وبخلفيات خشبية وبيضاء وملوّنة.</li>
+    <li>نفس الفئة بأحجام مختلفة: أكواب وأكواب شاي، هواتف قديمة وحديثة، كتب مفتوحة ومغلقة وأكوام كتب، لتوسيع التنوّع.</li>
+    <li>إعادة التدريب: بعد استبعاد الصور الضجيجية أعدت التدريب مرة أخرى وقارنت النتيجة.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>طريقة العمل</h2>
+  <ul>
+    <li>أداة التدريب: Teachable Machine (مشروع صور / Image Project).</li>
+    <li>ثلاث فئات: cup، phone، book.</li>
+    <li>رفع صور التدريب لكل فئة، ثم الضغط على Train Model حتى ظهرت حالة Model Trained.</li>
+    <li>اختبار النموذج على صور لم تُستخدم في التدريب (8 صور لكل فئة) وحساب الدقة من النتائج الفعلية.</li>
+  </ul>
+</section>
+
+</main>
+<footer>مشروع تدريبي — NTI</footer>
+</body>
+</html>
